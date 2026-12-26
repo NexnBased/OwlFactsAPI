@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>The Owl's Own Facts — Playground</title>
+  <link rel="stylesheet" href="/playground/style.css" />
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <main>
+    <h1>Hoo. Try my facts.</h1>
+    <p class="sub">This page talks to the same API. Click a button.</p>
+
+    <section class="controls">
+      <button data-action="random">Random fact</button>
+      <button data-action="list">List facts</button>
+      <button data-action="health">Health</button>
+    </section>
+
+    <section class="controls">
+      <label>ID <input id="fact-id" type="text" value="owl-001" /></label>
+      <button data-action="by-id">Fetch by ID</button>
+      <label>Limit <input id="limit" type="number" value="3" min="1" max="50" /></label>
+      <label>Count <input id="count" type="number" value="2" min="1" max="5" /></label>
+    </section>
+
+    <section>
+      <div class="meta">
+        <span id="status">ready</span>
+        <button id="copy-curl">Copy as curl</button>
+      </div>
+      <pre id="output">{}</pre>
+    </section>
+  </main>
+  <script src="/playground/playground.js" defer></script>
+</body>
+
+</html>

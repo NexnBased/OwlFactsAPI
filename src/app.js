@@ -3,9 +3,12 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
 const API = "The Owl's Own Facts";
 const FACTS_PATH = new URL("../data/facts.json", import.meta.url);
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 function loadRawFacts() {
   let parsed;
@@ -133,7 +136,9 @@ app.use((req, res, next) => {
   }
 
   next();
-})
+});
+
+app.use("/playground", express.static(join(__dirname, "..", "public", "playground")));
 
 app.get("/", (req, res) => {
   cache(res);
@@ -142,6 +147,7 @@ app.get("/", (req, res) => {
     message:
       "Hoo. I am the owl. These are my facts. Read them, quote them, and do not ask me to fetch anything.",
     endpoints: {
+      playground: "/playground",
       facts: "/api/facts",
       random: "/api/facts/random",
       fact: "/api/facts/:id",

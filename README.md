@@ -4,6 +4,7 @@ A small public API that hands out owl facts as JSON — written from the owl's p
 
 > Hoo. I am the owl. These are my facts. Read them, quote them, and do not ask me to fetch anything.
 
+- **Try it in the browser:** [Playground](https://owlfactsapi.onrender.com/playground)
 - **Base URL:** `https://owlfactsapi.onrender.com` (no trailing slash)
 - **Auth:** none
 - **Format:** JSON, UTF-8
@@ -18,6 +19,7 @@ A small public API that hands out owl facts as JSON — written from the owl's p
 | `GET` | `/api/facts` | List facts. Query: `limit` (1–50, default 25), `offset` (≥0, default 0) |
 | `GET` | `/api/facts/random` | Random fact(s). Query: `count` (1–5, default 1) |
 | `GET` | `/api/facts/:id` | One fact by ID. Accepts `owl-001`, `owl-1`, or `1` |
+| `GET` | `/playground` | Browser playground (HTML) |
 
 All endpoints are `GET` only.
 
