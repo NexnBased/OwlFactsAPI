@@ -1,6 +1,5 @@
 .wakatime-project
 .nvmrc
-package-lock.json
 node_modules/
 .env
 .env.*
