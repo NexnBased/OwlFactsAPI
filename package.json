@@ -1,0 +1,26 @@
+{
+  "name": "owlfactsapi",
+  "version": "1.0",
+  "description": "A small public API that hands out owl facts as JSON, from the owl's point of view.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "private": "true",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
