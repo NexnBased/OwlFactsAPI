@@ -40,8 +40,6 @@ function normalizeFacts(raw) {
       typeof item === "object" &&
       typeof item.fact === "string"
     ) {
-      // Forward-compatible: if you later switch to { id, fact, category, sources },
-      // it works without code changes.
       entry = {
         id: item.id ? String(item.id) : autoId,
         fact: item.fact.trim(),
@@ -124,6 +122,18 @@ function intParam(value, fallback, min, max) {
   if (n < min || n > max) return { ok: false };
   return { ok: true, value: n };
 }
+
+app.use((req, res, next) => {
+  if (req.path.includes("//")) {
+    const clean = req.path.replace(/\/{2,}/g, "/");
+    const qs = req.originalUrl.includes("?")
+      ? req.originalUrl.slice(req.originalUrl.indexOf("?"))
+      : "";
+    return res.redirect(301, clean + qs);
+  }
+
+  next();
+})
 
 app.get("/", (req, res) => {
   cache(res);
